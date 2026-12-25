@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub'da bedava: videolardaki linkler</title>
+<meta name="description" content="GitHub'da bedava serisinde gösterilen ücretsiz araçların linkleri, gün gün.">
+<style>
+@font-face { font-family: Inter; src: url(inter-900.ttf) format("truetype"); font-weight: 900; font-display: swap; }
+@font-face { font-family: Inter; src: url(inter-600.ttf) format("truetype"); font-weight: 600; font-display: swap; }
+:root { --murekkep: #1d1440; --soluk: #5d5678; --zemin: #fff; --renk: #5b2eff; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { font: 600 16px/1.45 Inter, system-ui, sans-serif; color: var(--murekkep); background: var(--zemin); -webkit-text-size-adjust: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--murekkep); outline-offset: 3px; }
+header, main, footer { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 36px; padding-bottom: 18px; }
+h1 { font-weight: 900; font-size: clamp(36px, 11vw, 60px); line-height: 1; letter-spacing: -.045em; }
+header p { margin-top: 12px; color: var(--soluk); max-width: 34ch; }
+
+/* gün seçici: videoyu izleyen kişi gün numarasını biliyor */
+nav { position: sticky; top: 0; z-index: 1; background: var(--zemin); }
+nav div { max-width: 720px; margin: 0 auto; padding: 8px 12px; display: flex; overflow-x: auto; scrollbar-width: none; }
+nav a { flex: none; min-width: 48px; height: 48px; display: grid; place-items: center; font-weight: 900; font-size: 22px; letter-spacing: -.03em; text-decoration: none; border-radius: 50%; }
+
+article { display: grid; grid-template-columns: 36% 1fr; gap: 18px; padding: 26px 0; align-items: start; }
+article img { width: 100%; height: auto; aspect-ratio: 9/16; object-fit: cover; border-radius: 14px; display: block; background: #eee; }
+h2 { font-weight: 900; font-size: clamp(21px, 5.8vw, 32px); line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; }
+.gun { color: var(--renk); margin-bottom: 4px; }
+.arac { margin-top: 16px; }
+.arac p, .not { font-size: 14.5px; color: var(--soluk); }
+.not { margin-top: 14px; }
+.linkler { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.linkler a { min-height: 44px; padding: 10px 16px; border-radius: 10px; text-decoration: none; background: var(--renk); color: #fff; overflow-wrap: anywhere; }
+.linkler a + a { background: none; color: var(--renk); box-shadow: inset 0 0 0 2px var(--renk); }
+.linkler a:active { transform: scale(.97); }
+
+/* en yeni gün: bütün genişliği kaplar */
+main { display: flow-root; }
+article:first-child { margin: 6px -20px 14px; padding: 24px 20px; background: var(--renk); color: #fff; }
+article:first-child :is(.gun, .arac p, .not) { color: #fff; }
+article:first-child .linkler a { background: #fff; color: var(--renk); }
+article:first-child .linkler a + a { background: none; color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+@media (min-width: 720px) { article:first-child { border-radius: 24px; margin-inline: 0; } article { grid-template-columns: 200px 1fr; gap: 28px; } }
+footer { padding-top: 20px; padding-bottom: 48px; color: var(--soluk); }
+footer a { color: var(--murekkep); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .linkler a:active { transform: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>GitHub'da bedava</h1>
+  <p>Videolarda gösterdiğim ücretsiz araçların linkleri. İzlediğin günün numarasına dokun.</p>
+</header>
+<nav aria-label="Gün seç"><div id="gunler"></div></nav>
+<main id="liste"></main>
+<footer>
+  <p>Yeni videolar: <a href="https://www.instagram.com/orhandogankaplan/">Instagram'da @orhandogankaplan</a></p>
+</footer>
+<script>
+// Yeni gün: listenin BAŞINA bir satır ekle, kapağı kapak/<gün>.jpg olarak koy (540 px geniş).
+// arac: [ad, ne işe yarar, [[buton yazısı, link], ...]]
+const GH = "https://github.com/";
+const GUNLER = [
+  { gun: 10, renk: "#5b2eff", baslik: "PC oyununu telefonda oyna", not: "Oyunu bilgisayar çalıştırır, açık kalmalı. İyi bir Wi-Fi gerekir.", arac: [
+    ["Sunshine", "Bilgisayarına kur", [["Sunshine'ı indir", GH + "LizardByte/Sunshine/releases/latest"], ["GitHub", GH + "LizardByte/Sunshine"]]],
+    ["Moonlight", "Telefonuna kur", [["Android", "https://play.google.com/store/apps/details?id=com.limelight"], ["iPhone", "https://apps.apple.com/app/id1000551566"]]]] },
+  { gun: 9, renk: "#0b7a45", baslik: "İnternetsiz mesajlaş", not: "Arkadaşında da yüklü ve Bluetooth açık olmalı. Menzili kısadır, acil durumda tek başına güvenme.", arac: [
+    ["bitchat", "Bluetooth ile mesajlaşma", [["Android", "https://play.google.com/store/apps/details?id=com.bitchat.droid"], ["iPhone", "https://apps.apple.com/app/id6748219622"], ["GitHub", GH + "permissionlesstech/bitchat"]]]] },
+  { gun: 8, renk: "#1a56db", baslik: "Direksiyonu yazılım çeviriyor", not: "Otonom sürüş değildir, kontrol hep sende olmalı. Ayrı bir cihaz gerekir (999 dolar). Yasal durumu kontrol et.", arac: [
+    ["openpilot", "Şerit ortalama ve hız sabitleme", [["Arabam listede mi?", GH + "commaai/openpilot/blob/master/docs/CARS.md"], ["GitHub", GH + "commaai/openpilot"]]]] },
+  { gun: 7, renk: "#a34700", baslik: "Videonu İngilizce konuştur", not: "Varsayılan ses modeli ticari işte kullanılamaz. Yalnızca kendi sesini ya da izin aldığın sesi klonla.", arac: [
+    ["VoiceStudio", "Bilgisayarında çalışan dublaj stüdyosu", [["VoiceStudio'yu indir", GH + "debpalash/VoiceStudio/releases/latest"], ["GitHub", GH + "debpalash/VoiceStudio"]]]] },
+  { gun: 6, renk: "#c4200f", baslik: "Claude limitin hemen bitmesin", not: "Limiti sıfırlamaz, harcamayı azaltır. Claude Code gibi bir yapay zekâ aracı gerekir.", arac: [
+    ["Caveman", "Claude'u kısa konuşturan skill", [["GitHub", GH + "JuliusBrussee/caveman"]]]] },
+  { gun: 5, renk: "#6b3fc4", baslik: "Claude'a oyun yapmayı öğret", not: "Claude Code gibi bir yapay zekâ aracı gerekir.", arac: [
+    ["82 oyun skill'i", "Yapay zekâya oyun yapmayı öğretir", [["GitHub", GH + "gamedev-skills/awesome-gamedev-agent-skills"]]]] },
+  { gun: 4, renk: "#8f5a00", baslik: "Yapay zekâya güzel site yaptır", not: "Claude Code gibi bir yapay zekâ aracı gerekir.", arac: [
+    ["UI UX Pro Max", "Yapay zekâya tasarım bilgisi verir", [["GitHub", GH + "nextlevelbuilder/ui-ux-pro-max-skill"]]]] },
+  { gun: 3, renk: "#187a2f", baslik: "Telefonunu bilgisayardan yönet", not: "", arac: [
+    ["scrcpy", "Android ekranını bilgisayardan kullan", [["GitHub", GH + "Genymobile/scrcpy"]]],
+    ["LocalSend", "Aynı Wi-Fi'de dosya gönder", [["GitHub", GH + "localsend/localsend"]]],
+    ["KDE Connect", "Telefonla bilgisayarı bağla", [["GitHub", GH + "KDE/kdeconnect-kde"]]]] },
+];
+document.getElementById("gunler").innerHTML = GUNLER.map((g) => `<a href="#gun-${g.gun}" aria-label="Gün ${g.gun}">${g.gun}</a>`).join("");
+document.getElementById("liste").innerHTML = GUNLER.map((g, i) => `
+<article id="gun-${g.gun}" style="--renk:${g.renk}">
+  <img src="kapak/${g.gun}.jpg" alt="" width="540" height="960"${i > 1 ? ' loading="lazy"' : ""}>
+  <div>
+    <p class="gun">Gün ${g.gun}</p>
+    <h2>${g.baslik}</h2>
+    ${g.arac.map(([ad, ne, linkler]) => `<section class="arac"><h3>${ad}</h3><p>${ne}</p><div class="linkler">${linkler.map(([yazi, link]) => `<a href="${link}" aria-label="${ad}: ${yazi}">${yazi}</a>`).join("")}</div></section>`).join("")}
+    ${g.not ? `<p class="not">${g.not}</p>` : ""}
+  </div>
+</article>`).join("");
+if (location.hash) document.querySelector(location.hash)?.scrollIntoView(); // paylaşılan #gun-10 linki
+</script>
+</body>
+</html>
