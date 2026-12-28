@@ -157,6 +157,12 @@ footer { position: relative; z-index: 10; padding: 26px max(18px, calc(50vw - 59
 // arac: [ad, ne işe yarar, [[buton yazısı, link], ...]]
 const GH = "https://github.com/";
 const GUNLER = [
+  { gun: 13, renk: "#1f7a3d", baslik: "Mahalleni Minecraft'a çevir", not: "Minecraft'ın kendisi ayrıca gerekir (Java sürümü). Sahte siteleri var, sadece bu linklerden indir. Harita: © OpenStreetMap contributors.", arac: [
+    ["Arnis", "Haritadan Minecraft dünyası yapar", [["Arnis'i indir", GH + "louis-e/arnis/releases/latest"], ["Resmî site", "https://arnismc.com"], ["GitHub", GH + "louis-e/arnis"]]]] },
+  { gun: 12, renk: "#00707a", baslik: "Videon neden bulanık gidiyor?", not: "İki cihaz da aynı Wi-Fi'da olmalı, uygulama ikisinde de açık durmalı.", arac: [
+    ["LocalSend", "Dosyayı kalitesini bozmadan gönder", [["LocalSend'i indir", "https://localsend.org"], ["GitHub", GH + "localsend/localsend"]]]] },
+  { gun: 11, renk: "#b0215f", baslik: "Tek cümle yaz, video olsun", not: "Program ücretsiz. Görüntü için ücretsiz Pexels anahtarı gerekir, metin için yapay zekâ anahtarı servise göre ücretli olabilir.", arac: [
+    ["MoneyPrinterTurbo", "Konudan kısa video hazırlar", [["Programı indir", GH + "harry0703/MoneyPrinterTurbo/releases/latest"], ["GitHub", GH + "harry0703/MoneyPrinterTurbo"]]]] },
   { gun: 10, renk: "#5b2eff", baslik: "PC oyununu telefonda oyna", not: "Oyunu bilgisayar çalıştırır, açık kalmalı. İyi bir Wi-Fi gerekir.", arac: [
     ["Sunshine", "Bilgisayarına kur", [["Sunshine'ı indir", GH + "LizardByte/Sunshine/releases/latest"], ["GitHub", GH + "LizardByte/Sunshine"]]],
     ["Moonlight", "Telefonuna kur", [["Android", "https://play.google.com/store/apps/details?id=com.limelight"], ["iPhone", "https://apps.apple.com/app/id1000551566"]]]] },
@@ -205,6 +211,7 @@ const UYGULAMALAR = [
 ];
 // [kod, başlık, tarih, kapak]; kapak yoksa kapak/ig/<kod>.jpg
 const VIDEOLAR = [
+  ["Dhda3UAqk7e", "Videon neden bulanık gidiyor?", "27 Aralık", 12], ["Dha1LHVI-a1", "Tek cümle yaz, video olsun", "26 Aralık", 11], ["DhYVwqzqDqL", "PC oyununu telefonda oyna", "25 Aralık", 10],
   ["DhV42RMKu5r", "İnternetsiz mesajlaş", "24 Aralık", 9], ["DhTHWY3o_in", "Direksiyonu yazılım çeviriyor", "23 Aralık", 8], ["DhQh_6IIaLQ", "Videonu İngilizce konuştur", "22 Aralık", 7],
   ["DhN7PgBIxDS", "Claude limitin hemen bitmesin", "21 Aralık", 6], ["DhLTYnzIwho", "Claude'a oyun yapmayı öğret", "20 Aralık", 5], ["DhIv7T1INfD", "Yapay zekâya güzel site yaptır", "19 Aralık", 4],
   ["DhGM0yNItev", "Telefonunu bilgisayardan yönet", "18 Aralık", 3], ["DhDq_klIV_n", "Bulanık fotoğrafı netleştir", "17 Aralık", 2], ["DhA5stJoey6", "Photoshop'a para verme", "16 Aralık", 1],
